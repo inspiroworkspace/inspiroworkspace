@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>InspiroWorkspace - Website Feedback</title>
+<link rel="icon" type="image/webp" href="https://i.ibb.co/xKRK4Tb2/Inspiro-Workspace-Logo.webp">
+<link rel="preconnect" href="https://i.ibb.co" crossorigin>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<style>
+:root {
+  --primary-maroon: #821D2D;
+  --maroon-dark: #580E1A;
+  --maroon-soft: #FDF4F6;
+  --maroon-glow: rgba(130, 29, 45, 0.14);
+  --text-main: #171E1B;
+  --text-muted: #5E6973;
+  --bg-page: #F6F4F1;
+  --card-bg: #FFFFFF;
+  --border-light: #EBE4E2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-page);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 14px 44px;
+}
+
+.portal-container {
+  width: 100%;
+  max-width: 740px;
+  background: var(--card-bg);
+  border-radius: 22px;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  box-shadow: 0 16px 40px -10px var(--maroon-glow);
+  animation: modalEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portal-header {
+  padding: 28px 20px 22px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-light);
+  background: #FCFAFA;
+}
+
+.logo-wrap {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px;
+  box-shadow: 0 6px 18px rgba(130, 29, 45, 0.12);
+}
+
+.logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(0.9);
+}
+
+.page-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* 5 STEP PROGRESS */
+
+.step-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 18px 4px;
+  background: #FCFAFA;
+}
+
+.progress-step {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: #FFFFFF;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.progress-step.active,
+.progress-step.done {
+  background: var(--primary-maroon);
+  border-color: var(--primary-maroon);
+  color: #FFFFFF;
+  box-shadow: 0 5px 12px var(--maroon-glow);
+}
+
+.progress-line {
+  width: 34px;
+  height: 2px;
+  background: var(--border-light);
+  transition: background 0.25s ease;
+}
+
+.progress-line.done {
+  background: var(--primary-maroon);
+}
+
+/* STEP CARDS */
+
+.step-card {
+  display: none;
+  padding: 24px 20px 32px;
+}
+
+.step-card.active {
+  display: block;
+  animation: cardSlideFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media(min-width: 600px) {
+  .step-card {
+    padding: 32px 34px 40px;
+  }
+}
+
+/* WELCOME */
+
+.welcome-bullets {
+  list-style: none;
+  margin: 0 auto 28px;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.welcome-bullets li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.welcome-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary-maroon);
+  box-shadow: 0 0 0 3px rgba(130, 29, 45, 0.2);
+}
+
+/* HEADINGS */
+
+.step-heading {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  margin-bottom: 14px;
+}
+
+/* NAME */
+
+.name-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.name-btn {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.name-btn:hover {
+  background: #EDE6E4;
+  transform: translateY(-2px);
+}
+
+.name-btn.selected {
+  background: var(--primary-maroon);
+  color: #FFFFFF;
+  border-color: var(--primary-maroon);
+  box-shadow: 0 8px 18px var(--maroon-glow);
+}
+
+.custom-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  outline: none;
+  margin-bottom: 20px;
+}
+
+.custom-input:focus {
+  border-color: var(--primary-maroon);
+  box-shadow: 0 0 0 3px rgba(130, 29, 45, 0.12);
+}
+
+/* QUESTIONS */
+
+.q-block {
+  margin-bottom: 22px;
+}
+
+.q-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.opt-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opt-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-page);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.opt-pill:hover {
+  background: #ECE6E4;
+  transform: translateY(-1px);
+}
+
+.opt-pill.active {
+  background: var(--primary-maroon);
+  border-color: var(--primary-maroon);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px var(--maroon-glow);
+}
+
+/* TEXT BOX */
+
+.exp-textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-page);
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  outline: none;
+  resize: vertical;
+}
+
+.exp-textarea:focus {
+  border-color: var(--primary-maroon);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(130, 29, 45, 0.12);
+}
+
+/* NAVIGATION */
+
+.nav-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn-ctrl {
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.btn-ctrl:hover {
+  transform: translateY(-2px);
+}
+
+.btn-prev {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+}
+
+.btn-next {
+  background: var(--primary-maroon);
+  color: #FFFFFF;
+  margin-left: auto;
+  box-shadow: 0 8px 20px var(--maroon-glow);
+}
+
+/* SUBMISSION */
+
+.submit-vertical-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.btn-submit-equal {
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.btn-submit-equal:hover {
+  transform: translateY(-2px);
+}
+
+.btn-wa {
+  background: #25D366;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+}
+
+.btn-email {
+  background: var(--primary-maroon);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px var(--maroon-glow);
+}
+
+/* ANIMATIONS */
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardSlideFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="portal-container">
+
+  <!-- HEADER -->
+
+  <div class="portal-header">
+
+    <div class="logo-wrap">
+      <img
+        src="https://i.ibb.co/xKRK4Tb2/InspiroWorkspace-Logo.webp"
+        alt="InspiroWorkspace Logo"
+      >
+    </div>
+
+    <div class="page-title" id="topHeaderTitle">
+      Welcome to InspiroWorkspace
+    </div>
+
+    <div class="page-subtitle" id="topHeaderSubtitle">
+      Website Feedback
+    </div>
+
+  </div>
+
+
+  <!-- 5 STEP PROGRESS -->
+
+  <div class="step-progress" aria-label="Feedback progress">
+
+    <span class="progress-step active" data-progress="1">1</span>
+
+    <span class="progress-line" data-line="1"></span>
+
+    <span class="progress-step" data-progress="2">2</span>
+
+    <span class="progress-line" data-line="2"></span>
+
+    <span class="progress-step" data-progress="3">3</span>
+
+    <span class="progress-line" data-line="3"></span>
+
+    <span class="progress-step" data-progress="4">4</span>
+
+    <span class="progress-line" data-line="4"></span>
+
+    <span class="progress-step" data-progress="5">5</span>
+
+  </div>
+
+
+  <!-- STEP 1 : WELCOME -->
+
+  <div class="step-card active" id="pane1">
+
+    <div class="welcome-box">
+
+      <ul class="welcome-bullets">
+
+        <li>
+          I respect your precious time. This will take only 3–5 minutes. 
+        </li>
+  <li>
+          Please try to Answer all question. 
+        </li>
+        <li>
+          Please share your feedback and tell me a little about your experience with my website.
+        </li>
+
+        <li>
+          Your feedback will directly help me improve and make my website better.
+        </li>
+
+      </ul>
+
+      <div class="nav-actions">
+
+        <button
+          type="button"
+          class="btn-ctrl btn-next"
+          onclick="goToStep(2)"
+        >
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- STEP 2 : NAME -->
+
+  <div class="step-card" id="pane2">
+
+    <div class="step-heading">
+      Select Your Name
+    </div>
+
+    <div class="name-grid">
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Mr. Vineeth Anchalia')"
+      >
+        Vineeth Anchalia Sir
+      </button>
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Ms. Prerana Anchalia')"
+      >
+        CS Prerana Anchalia Ma'am
+      </button>
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Ms. Nikita Dosi')"
+      >
+        CS Nikita Dosi Ma'am
+      </button>
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Mr. Shubham Tiwari')"
+      >
+        Shubham Tiwari Sir
+      </button>
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Ms. Mital Kataria')"
+      >
+        Mital Kataria Ma'am
+      </button>
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Khushi Kothari')"
+      >
+        CS Khushi Kothari Ma'am
+      </button>
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Sakshi Dubey')"
+      >
+        Sakshi Dubey Ma'am
+      </button>
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Mansi Matal')"
+      >
+        Mansi Matal Ma'am
+      </button>
+
+      <button
+        type="button"
+        class="name-btn"
+        onclick="selectName(this, 'Ronit Abhani')"
+      >
+        Ronit Bhai Abhani
+      </button>
+
+    </div>
+
+    <input
+      type="text"
+      id="customNameInput"
+      class="custom-input"
+      placeholder="Or type your name"
+      oninput="clearSelection()"
+    >
+
+    <div class="nav-actions">
+
+      <button
+        type="button"
+        class="btn-ctrl btn-prev"
+        onclick="goToStep(1)"
+      >
+        Back
+      </button>
+
+      <button
+        type="button"
+        class="btn-ctrl btn-next"
+        onclick="verifyNameAndProceed()"
+      >
+        Next
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- STEP 3 : FIRST 5 QUESTIONS -->
+
+  <div class="step-card" id="pane3">
+
+    <div class="step-heading">
+      First Impressions & Brand Identity
+    </div>
+
+
+    <!-- QUESTION 1 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        1. What was your first impression when you opened the website?
+      </div>
+
+      <div class="opt-group" data-q="firstImpression">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Professional & impressive
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Clean & interesting
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Could make a stronger first impression
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 2 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        2. How do you find the brand name “InspiroWorkspace”?
+      </div>
+
+      <div class="opt-group" data-q="brandName">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Professional & memorable
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Good but could be stronger
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Needs reconsideration
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 3 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        3. How do you find the InspiroWorkspace logo?
+      </div>
+
+      <div class="opt-group" data-q="logo">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Professional & distinctive
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Clean & acceptable
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Needs improvement
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 4 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        4. How do you find the website tagline?
+      </div>
+
+      <div class="opt-group" data-q="tagline">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Clear & impactful
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Good but could be refined
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Needs improvement
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 5 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        5. How would you rate the overall visual design of the website?
+      </div>
+
+      <div class="opt-group" data-q="visualDesign">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Professional & impressive
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Clean & satisfactory
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Needs improvement
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="nav-actions">
+
+      <button
+        type="button"
+        class="btn-ctrl btn-prev"
+        onclick="goToStep(2)"
+      >
+        Back
+      </button>
+
+      <button
+        type="button"
+        class="btn-ctrl btn-next"
+        onclick="goToStep(4)"
+      >
+        Next
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- STEP 4 : NEXT 5 QUESTIONS -->
+
+  <div class="step-card" id="pane4">
+
+    <div class="step-heading">
+      Website Experience & Clarity
+    </div>
+
+
+    <!-- QUESTION 6 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        6. How would you rate the website compared with other professional business websites?
+      </div>
+
+      <div class="opt-group" data-q="comparison">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Distinctive & professional
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Comparable
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Needs improvement
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 7 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        7. How easy was it to navigate through the website?
+      </div>
+
+      <div class="opt-group" data-q="navigation">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Very easy
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Fairly easy
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Somewhat difficult
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 8 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        8. How clearly does the website communicate what InspiroWorkspace offers?
+      </div>
+
+      <div class="opt-group" data-q="clarity">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Very clear
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Mostly clear
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Could be clearer
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 9 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        9. Does the website feel personal and authentic to you?
+      </div>
+
+      <div class="opt-group" data-q="authenticity">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Very personal & authentic
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Somewhat personal
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Feels too generic
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 10 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        10. How was the overall experience of the website?
+      </div>
+
+      <div class="opt-group" data-q="overallExperience">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Excellent & engaging
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Good & comfortable
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Needs improvement
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="nav-actions">
+
+      <button
+        type="button"
+        class="btn-ctrl btn-prev"
+        onclick="goToStep(3)"
+      >
+        Back
+      </button>
+
+      <button
+        type="button"
+        class="btn-ctrl btn-next"
+        onclick="goToStep(5)"
+      >
+        Next
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- STEP 5 : FINAL FEEDBACK -->
+
+  <div class="step-card" id="pane5">
+
+    <div class="step-heading">
+      Final Feedback
+    </div>
+
+
+    <!-- QUESTION 11 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        11. At any point, did the website feel like it was created by AI?
+      </div>
+
+      <div class="opt-group" data-q="aiFeeling">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Yes
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          No
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 12 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        12. Does the logo look like a lotus flower to you?
+      </div>
+
+      <div class="opt-group" data-q="lotus">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Yes
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          No
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 13 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        13. Does the website theme remind you of Axis Bank?
+      </div>
+
+      <div class="opt-group" data-q="axis">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          Yes
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          No
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 14 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        14. How many points would you give the website?
+      </div>
+
+      <div class="opt-group" data-q="rating">
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          9–10 out of 10
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          7–8 out of 10
+        </button>
+
+        <button
+          type="button"
+          class="opt-pill"
+          onclick="pickOption(this)"
+        >
+          6 or below
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTION 15 -->
+
+    <div class="q-block">
+
+      <div class="q-title">
+        15. What is the single most important improvement you would recommend?
+      </div>
+
+      <textarea
+        id="experienceNotes"
+        class="exp-textarea"
+        placeholder="Please share what you liked, what you did not like, and any recommendation for changes or improvements...or Any Advice to me?"
+      ></textarea>
+
+    </div>
+
+
+    <div
+      class="nav-actions"
+      style="margin-bottom: 14px;"
+    >
+
+      <button
+        type="button"
+        class="btn-ctrl btn-prev"
+        onclick="goToStep(4)"
+      >
+        Back
+      </button>
+
+    </div>
+
+
+    <!-- SUBMIT BUTTONS -->
+
+    <div class="submit-vertical-stack">
+
+      <button
+        type="button"
+        class="btn-submit-equal btn-wa"
+        onclick="sendViaWhatsApp()"
+      >
+        Send via WhatsApp
+      </button>
+
+      <button
+        type="button"
+        class="btn-submit-equal btn-email"
+        onclick="sendViaEmail()"
+      >
+        Send via Email
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+let chosenName = "";
+
+
+/* NAME SELECTION */
+
+function selectName(btn, name) {
+
+  document
+    .querySelectorAll('.name-btn')
+    .forEach(b => b.classList.remove('selected'));
+
+  btn.classList.add('selected');
+
+  chosenName = name;
+
+  document.getElementById('customNameInput').value = "";
+
+}
+
+
+function clearSelection() {
+
+  document
+    .querySelectorAll('.name-btn')
+    .forEach(b => b.classList.remove('selected'));
+
+  chosenName = "";
+
+}
+
+
+function getReviewer() {
+
+  const custom =
+    document
+      .getElementById('customNameInput')
+      .value
+      .trim();
+
+  return custom ? custom : chosenName;
+
+}
+
+
+/* STEP NAVIGATION */
+
+function goToStep(step) {
+
+  document
+    .querySelectorAll('.step-card')
+    .forEach(card => card.classList.remove('active'));
+
+  document
+    .getElementById(`pane${step}`)
+    .classList.add('active');
+
+
+  const titleEl =
+    document.getElementById('topHeaderTitle');
+
+  const subEl =
+    document.getElementById('topHeaderSubtitle');
+
+
+  if (step === 1) {
+
+    titleEl.textContent =
+      "Welcome to InspiroWorkspace";
+
+    subEl.textContent =
+      "Website Feedback";
+
+  }
+
+  else if (step === 2) {
+
+    titleEl.textContent =
+      "InspiroWorkspace Feedback";
+
+    subEl.textContent =
+      "Tell me who you are";
+
+  }
+
+  else if (step === 3) {
+
+    titleEl.textContent =
+      "InspiroWorkspace Feedback";
+
+    subEl.textContent =
+      "First Impressions & Brand Identity";
+
+  }
+
+  else if (step === 4) {
+
+    titleEl.textContent =
+      "InspiroWorkspace Feedback";
+
+    subEl.textContent =
+      "Website Experience & Clarity";
+
+  }
+
+  else {
+
+    titleEl.textContent =
+      "InspiroWorkspace Feedback";
+
+    subEl.textContent =
+      "Final Feedback";
+
+  }
+
+
+  /* UPDATE PROGRESS */
+
+  document
+    .querySelectorAll('[data-progress]')
+    .forEach(el => {
+
+      const n =
+        Number(el.dataset.progress);
+
+      el.classList.toggle(
+        'active',
+        n === step
+      );
+
+      el.classList.toggle(
+        'done',
+        n < step
+      );
+
+    });
+
+
+  document
+    .querySelectorAll('[data-line]')
+    .forEach(el => {
+
+      el.classList.toggle(
+        'done',
+        Number(el.dataset.line) < step
+      );
+
+    });
+
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+
+/* VERIFY NAME */
+
+function verifyNameAndProceed() {
+
+  const name = getReviewer();
+
+  if (!name) {
+
+    alert(
+      "Please select your name or type your name."
+    );
+
+    return;
+
+  }
+
+  goToStep(3);
+
+}
+
+
+/* OPTION SELECTION */
+
+function pickOption(btn) {
+
+  const parent =
+    btn.parentElement;
+
+  parent
+    .querySelectorAll('.opt-pill')
+    .forEach(p =>
+      p.classList.remove('active')
+    );
+
+  btn.classList.add('active');
+
+}
+
+
+/* READ ANSWER */
+
+function readAnswer(qKey) {
+
+  const group =
+    document.querySelector(
+      `.opt-group[data-q="${qKey}"]`
+    );
+
+  if (!group) {
+    return "Not answered";
+  }
+
+  const active =
+    group.querySelector('.opt-pill.active');
+
+  return active
+    ? active.textContent.trim()
+    : "Not answered";
+
+}
+
+
+/* COLLECT ALL DATA */
+
+function collectData() {
+
+  return {
+
+    name: getReviewer(),
+
+    q1: readAnswer('firstImpression'),
+
+    q2: readAnswer('brandName'),
+
+    q3: readAnswer('logo'),
+
+    q4: readAnswer('tagline'),
+
+    q5: readAnswer('visualDesign'),
+
+    q6: readAnswer('comparison'),
+
+    q7: readAnswer('navigation'),
+
+    q8: readAnswer('clarity'),
+
+    q9: readAnswer('authenticity'),
+
+    q10: readAnswer('overallExperience'),
+
+    q11: readAnswer('aiFeeling'),
+
+    q12: readAnswer('lotus'),
+
+    q13: readAnswer('axis'),
+
+    q14: readAnswer('rating'),
+
+    q15:
+      document
+        .getElementById('experienceNotes')
+        .value
+        .trim() || 'No comments'
+
+  };
+
+}
+
+
+/* WHATSAPP */
+
+function sendViaWhatsApp() {
+
+  const d = collectData();
+
+  const waLines = [
+
+    "*InspiroWorkspace Website Feedback*",
+
+    "",
+
+    "*Name:* " + d.name,
+
+    "",
+
+    "*1. What was your first impression when you opened the website?*",
+    d.q1,
+
+    "",
+
+    "*2. How do you find the brand name “InspiroWorkspace”?*",
+    d.q2,
+
+    "",
+
+    "*3. How do you find the InspiroWorkspace logo?*",
+    d.q3,
+
+    "",
+
+    "*4. How do you find the website tagline?*",
+    d.q4,
+
+    "",
+
+    "*5. How would you rate the overall visual design of the website?*",
+    d.q5,
+
+    "",
+
+    "*6. How would you rate the website compared with other professional business websites?*",
+    d.q6,
+
+    "",
+
+    "*7. How easy was it to navigate through the website?*",
+    d.q7,
+
+    "",
+
+    "*8. How clearly does the website communicate what InspiroWorkspace offers?*",
+    d.q8,
+
+    "",
+
+    "*9. Does the website feel personal and authentic to you?*",
+    d.q9,
+
+    "",
+
+    "*10. How was the overall experience of the website?*",
+    d.q10,
+
+    "",
+
+    "*11. At any point, did the website feel like it was created by AI?*",
+    d.q11,
+
+    "",
+
+    "*12. Does the logo look like a lotus flower to you?*",
+    d.q12,
+
+    "",
+
+    "*13. Does the website theme remind you of Axis Bank?*",
+    d.q13,
+
+    "",
+
+    "*14. How many points would you give the website?*",
+    d.q14,
+
+    "",
+
+    "*15. What is the single most important improvement you would recommend?*",
+    d.q15
+
+  ];
+
+
+  const waUrl =
+    "https://wa.me/918924973738?text=" +
+    encodeURIComponent(
+      waLines.join("\n")
+    );
+
+
+  window.open(
+    waUrl,
+    '_blank'
+  );
+
+}
+
+
+/* EMAIL */
+
+function sendViaEmail() {
+
+  const d = collectData();
+
+  const emailLines = [
+
+    "InspiroWorkspace Website Feedback",
+
+    "",
+
+    "Name: " + d.name,
+
+    "",
+
+    "1. What was your first impression when you opened the website?",
+    d.q1,
+
+    "",
+
+    "2. How do you find the brand name “InspiroWorkspace”?",
+    d.q2,
+
+    "",
+
+    "3. How do you find the InspiroWorkspace logo?",
+    d.q3,
+
+    "",
+
+    "4. How do you find the website tagline?",
+    d.q4,
+
+    "",
+
+    "5. How would you rate the overall visual design of the website?",
+    d.q5,
+
+    "",
+
+    "6. How would you rate the website compared with other professional business websites?",
+    d.q6,
+
+    "",
+
+    "7. How easy was it to navigate through the website?",
+    d.q7,
+
+    "",
+
+    "8. How clearly does the website communicate what InspiroWorkspace offers?",
+    d.q8,
+
+    "",
+
+    "9. Does the website feel personal and authentic to you?",
+    d.q9,
+
+    "",
+
+    "10. How was the overall experience of the website?",
+    d.q10,
+
+    "",
+
+    "11. At any point, did the website feel like it was created by AI?",
+    d.q11,
+
+    "",
+
+    "12. Does the logo look like a lotus flower to you?",
+    d.q12,
+
+    "",
+
+    "13. Does the website theme remind you of Axis Bank?",
+    d.q13,
+
+    "",
+
+    "14. How many points would you give the website?",
+    d.q14,
+
+    "",
+
+    "15. What is the single most important improvement you would recommend?",
+    d.q15
+
+  ];
+
+
+  const subject =
+    "InspiroWorkspace Website Feedback - " +
+    d.name;
+
+  const body =
+    emailLines.join("\n");
+
+
+  const mailUrl =
+    "mailto:inspiroworkspace@gmail.com" +
+    "?subject=" +
+    encodeURIComponent(subject) +
+    "&body=" +
+    encodeURIComponent(body);
+
+
+  window.location.href = mailUrl;
+
+}
+
+</script>
+
+</body>
+</html>

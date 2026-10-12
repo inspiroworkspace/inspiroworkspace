@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Services offer by InspiroWorkspace | Bespoke Web & Digital Cards</title>
+  
+  <meta name="description" content="Explore custom web development, free physical visiting cards, and interactive digital business cards designed by Gagan Nishad at InspiroWorkspace.">
+  <meta name="keywords" content="inspiroworkspace services, custom web design kandivali, visiting card designer mumbai, digital business card qr, web development services">
+  <meta name="author" content="Gagan Nishad">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Services — InspiroWorkspace">
+  <meta property="og:description" content="Three tailored digital services built to inspire, not just impress. Handcrafted web solutions and identity cards.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="https://i.ibb.co/5hvVWrqh/Inspiro-Workspace-Logo-Icon.webp" type="image/webp">
+  <link rel="preconnect" href="https://i.ibb.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap"></noscript>
+  <style>
+    :root {
+      --maroon: #6D2332;
+      --maroon-dark: #46141F;
+      --maroon-glow: rgba(109, 35, 50, 0.22);
+      --gold: #D4AF37;
+      --gold-light: #F9E79F;
+      --ink: #181313;
+      --paper: #FAF6F0;
+      --sand: #F2E8DC;
+      --sand-subtle: #F8F1E7;
+      --slate: #6E635E;
+      --line: rgba(109, 35, 50, 0.12);
+      --wa-green: #25D366;
+      --wa-dark: #128C7E;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+      background: var(--paper);
+      overflow-x: hidden;
+      width: 100%;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -webkit-overflow-scrolling: touch;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Ambient Background Only */
+    #ambientCosmosBg {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 0; opacity: 0.96;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Sora', sans-serif; letter-spacing: -0.02em; font-weight: 800; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; width: 100%; }
+
+    @keyframes fadeUpIn {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-entrance {
+      animation: fadeUpIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.16s; }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 250;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+    header.dock-hidden { transform: translateY(-150%) !important; opacity: 0; }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand-logo { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 800; }
+    .brand-logo img {
+      width: 38px; height: 38px; border-radius: 10px; mix-blend-mode: multiply;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand-logo:hover img { transform: scale(1.08) rotate(-4deg); }
+    .brand-title span { color: var(--maroon); }
+
+    .navlinks { display: flex; align-items: center; gap: 24px; font-size: 0.92rem; font-weight: 600; }
+    .navlinks > a,
+    .nav-dropdown-trigger {
+      position: relative; padding: 8px 0; color: var(--ink); transition: color 0.2s;
+      background: none; border: none; font-family: inherit; font-size: inherit; font-weight: inherit;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .navlinks a::after,
+    .nav-dropdown-trigger::after {
+      content: ''; position: absolute; bottom: 2px; left: 0; width: 0; height: 2px;
+      background: var(--maroon); transition: width 0.25s ease;
+    }
+    .navlinks a:hover, .nav-dropdown-trigger:hover, .nav-dropdown.active .nav-dropdown-trigger, .navlinks a.active { color: var(--maroon); }
+    .navlinks a:hover::after, .nav-dropdown-trigger:hover::after, .nav-dropdown.active .nav-dropdown-trigger::after, .navlinks a.active::after { width: 100%; }
+
+    .nav-dropdown-trigger svg { transition: transform 0.25s ease; }
+    .nav-dropdown.active .nav-dropdown-trigger svg { transform: rotate(180deg); }
+
+    @media (min-width: 961px) and (max-width: 1140px) {
+      .nav-desktop-collapse { display: none !important; }
+      .more-collapsed-item { display: block !important; }
+    }
+    @media (min-width: 1141px) {
+      .more-collapsed-item { display: none !important; }
+    }
+
+    .nav-dropdown { position: relative; padding: 6px 0; }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      background: #FFFFFF;
+      min-width: 215px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(109, 35, 50, 0.12);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 260;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .dropdown-menu::before {
+      content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 14px;
+    }
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown.active .dropdown-menu {
+      opacity: 1; pointer-events: auto; transform: translateY(0);
+    }
+    .dropdown-menu a {
+      padding: 11px 14px; font-size: 0.88rem; font-weight: 600; border-radius: 8px; color: var(--ink);
+      transition: background 0.18s, color 0.18s;
+    }
+    .dropdown-menu a:hover, .dropdown-menu a.active {
+      background: var(--sand-subtle); color: var(--maroon);
+    }
+    .dropdown-menu a::after { display: none; }
+
+    .navcta {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); color: #fff !important;
+      padding: 11px 26px; border-radius: 100px; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 6px 16px var(--maroon-glow); transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .navcta:hover { transform: translateY(-2px); box-shadow: 0 10px 22px var(--maroon-glow); }
+
+    .hamburger-btn {
+      display: none; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px;
+      border-radius: 12px; background: var(--sand); border: 1px solid var(--line); cursor: pointer;
+      padding: 10px; z-index: 270; transition: background 0.2s;
+    }
+    .hamburger-btn span {
+      display: block; height: 2px; width: 100%; background: var(--ink); border-radius: 2px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed; inset: 0; background: rgba(250, 246, 240, 0.98); backdrop-filter: blur(28px);
+      z-index: 300; display: flex; flex-direction: column; padding: 24px 28px 40px;
+      opacity: 0; pointer-events: none;
+      transform: perspective(1000px) rotateY(-22deg) scale(0.92) translateX(100%);
+      transform-origin: right center;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      overflow-y: auto;
+    }
+    .mobile-drawer.open {
+      opacity: 1; pointer-events: auto;
+      transform: perspective(1000px) rotateY(0deg) scale(1) translateX(0);
+    }
+    .drawer-top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+    }
+    .drawer-close-btn {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--sand); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem; line-height: 1;
+      color: var(--maroon); cursor: pointer;
+    }
+    .mobile-drawer a.drawer-nav-item {
+      font-family: 'Sora', sans-serif; font-size: 1.35rem; font-weight: 700; padding: 12px 0;
+      border-bottom: 1px solid var(--line); transform: translateX(20px); opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .mobile-drawer.open a.drawer-nav-item { transform: translateX(0); opacity: 1; }
+    .mobile-drawer a.drawer-nav-item.active { color: var(--maroon); }
+    .mobile-drawer-label {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--maroon);
+      font-weight: 800; margin-top: 16px; margin-bottom: 4px;
+    }
+    .mobile-drawer a.drawer-btn {
+      margin-top: 24px; text-align: center; background: var(--maroon); color: #fff; border-radius: 100px;
+      font-size: 1rem; padding: 16px; border: none; font-weight: 700; box-shadow: 0 8px 20px var(--maroon-glow);
+    }
+
+    /* Hero Section */
+    .hero-stage { position: relative; padding: 75px 0 45px; text-align: center; }
+    .badge-orbit {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 20px; border-radius: 100px;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      border: 1px solid rgba(212, 175, 55, 0.45); font-size: 0.84rem;
+      font-weight: 700; color: #FFFFFF; margin-bottom: 22px;
+      box-shadow: 0 6px 18px var(--maroon-glow), 0 0 12px rgba(212, 175, 55, 0.22);
+      position: relative; overflow: hidden;
+    }
+    .badge-orbit::after {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(60deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
+      animation: badgeSheen 4.5s infinite; pointer-events: none;
+    }
+    @keyframes badgeSheen {
+      0% { transform: translateX(-100%); }
+      25%, 100% { transform: translateX(100%); }
+    }
+    .hero-headline {
+      font-size: clamp(2.3rem, 4.4vw, 3.4rem); line-height: 1.15; font-weight: 800;
+      letter-spacing: -0.03em; max-width: 24ch; margin: 0 auto;
+    }
+    .hero-headline span { color: var(--maroon); }
+    .hero-lead { font-size: 1.08rem; color: var(--slate); line-height: 1.6; margin: 16px auto 0; max-width: 58ch; }
+
+    /* Services Journey Showcase */
+    #services {
+      position: relative;
+      padding: 40px 0 100px;
+    }
+    .services-journey-container {
+      position: relative;
+      margin-top: 20px;
+    }
+    .service-journey-row {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 110px;
+    }
+    .service-journey-row:last-child {
+      margin-bottom: 0;
+    }
+    .service-journey-row.row-reversed {
+      grid-template-columns: 1.12fr 1fr;
+    }
+    .service-journey-row.row-reversed .service-journey-text {
+      order: 2;
+    }
+    .service-journey-row.row-reversed .service-journey-visual {
+      order: 1;
+    }
+    .service-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--maroon);
+      background: var(--sand);
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .service-journey-text h3 {
+      font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .service-journey-text p {
+      color: var(--slate);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .service-feature-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .service-feature-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .service-feature-checklist svg {
+      color: var(--maroon);
+      flex-shrink: 0;
+    }
+    .btn-service-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: var(--maroon);
+      color: #fff;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 6px 18px var(--maroon-glow);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .btn-service-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px var(--maroon-glow);
+    }
+    .service-journey-visual {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--sand-subtle);
+      border: 1.5px solid var(--line);
+      box-shadow: 0 20px 48px rgba(109, 35, 50, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .service-journey-visual:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px rgba(109, 35, 50, 0.14);
+    }
+    .service-journey-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .service-journey-visual:hover img {
+      transform: scale(1.06);
+    }
+    
+    .service-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(24, 19, 19, 0.6) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      pointer-events: none;
+    }
+    .service-visual-overlay span {
+      font-family: 'Sora', sans-serif;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: rgba(109, 35, 50, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes freePulse {
+      0% { transform: scale(1); box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.7); }
+      100% { transform: scale(1); box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35); }
+    }
+    .free-offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--maroon-dark);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 5px 14px;
+      border-radius: 100px;
+      border: 1.5px solid var(--gold);
+      animation: freePulse 2.2s infinite ease-in-out;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    /* SMART MAROON & GOLD DYNAMIC ISLAND */
+    .dynamic-island-bottom {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 245;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      border: 1.5px solid var(--gold);
+      border-radius: 100px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 30px var(--maroon-glow), 0 0 16px rgba(212, 175, 55, 0.25);
+      user-select: none;
+      touch-action: pan-y;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+    }
+    .dynamic-island-bottom.hidden {
+      transform: translate(-50%, 150%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .dynamic-island-arrow-btn {
+      width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.15);
+      border: 1px solid var(--gold); color: var(--gold-light); display: flex;
+      align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.2s, background 0.2s; flex-shrink: 0;
+    }
+    .dynamic-island-arrow-btn:hover { background: var(--gold); color: var(--maroon-dark); transform: scale(1.08); }
+    .dynamic-island-status {
+      display: flex; align-items: center; gap: 6px; color: #FFFFFF;
+      font-size: 0.82rem; font-weight: 700; white-space: nowrap; padding: 0 4px; cursor: grab;
+    }
+    .dynamic-island-pulse {
+      width: 7px; height: 7px; background: var(--gold-light); border-radius: 50%;
+      box-shadow: 0 0 8px var(--gold); flex-shrink: 0;
+    }
+    .dynamic-island-cut {
+      position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold); color: var(--maroon-dark); border: 1px solid var(--maroon);
+      font-size: 0.72rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .island-nav-drawer,
+    .island-contact-drawer {
+      position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%) translateY(16px);
+      z-index: 246; background: linear-gradient(145deg, var(--maroon), var(--maroon-dark));
+      border: 1.5px solid var(--gold); border-radius: 20px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 6px; box-shadow: 0 16px 36px var(--maroon-glow);
+      opacity: 0; pointer-events: none; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+      min-width: 200px;
+    }
+    .island-nav-drawer.open,
+    .island-contact-drawer.open {
+      opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0);
+    }
+    .island-nav-drawer a,
+    .contact-drawer-link {
+      font-family: 'Sora', sans-serif; font-size: 0.88rem; font-weight: 700; color: #FFFFFF;
+      padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; gap: 10px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .island-nav-drawer a:hover,
+    .contact-drawer-link:hover {
+      background: rgba(255, 255, 255, 0.15); color: var(--gold-light);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #FAF6F0; border-top: 1.5px solid rgba(212, 175, 55, 0.3);
+      border-top-left-radius: 50% 60px; border-top-right-radius: 50% 60px;
+      padding: clamp(60px, 8vw, 90px) 0 34px; position: relative; z-index: 1;
+      box-shadow: 0 -18px 45px rgba(70, 20, 31, 0.2); width: 100%;
+    }
+    .foot-top {
+      display: grid; grid-template-columns: 1.4fr 1.1fr 1fr; gap: clamp(24px, 4vw, 44px);
+      padding-bottom: 38px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); width: 100%;
+    }
+    .foot-brand p { color: rgba(250, 246, 240, 0.78); font-size: 0.9rem; margin-top: 14px; max-width: 34ch; }
+    .foot-brand .brand-logo { color: #FFFFFF; }
+    .foot-brand .brand-logo img { mix-blend-mode: normal; background: #fff; }
+    .foot-brand .brand-title span { color: var(--gold-light); }
+    .foot-social { display: flex; gap: 10px; margin-top: 18px; }
+    .foot-social a {
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center;
+      justify-content: center; color: var(--gold-light); transition: background 0.2s, color 0.2s;
+    }
+    .foot-social a:hover { background: var(--gold); color: var(--maroon-dark); transform: translateY(-2px); }
+    .foot-col h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 16px; }
+    .foot-col a {
+      display: inline-flex; align-items: center; gap: 9px; color: rgba(250, 246, 240, 0.82);
+      font-size: 0.9rem; padding: 6px 0; transition: color 0.2s, transform 0.2s;
+    }
+    .foot-col a:hover { color: var(--gold-light); transform: translateX(3px); }
+    .foot-col a svg { flex-shrink: 0; color: var(--gold); }
+    .foot-bottom {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: gap: 14px;
+      padding-top: 24px; font-size: 0.85rem; color: rgba(250, 246, 240, 0.65);
+    }
+
+    #backToTopBtn {
+      position: fixed; bottom: 28px; right: 28px; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--maroon); color: #fff; border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 8px 24px var(--maroon-glow); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 240; opacity: 0; visibility: hidden; transform: translateY(16px);
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+    }
+    #backToTopBtn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    #backToTopBtn:hover { background: var(--maroon-dark); transform: translateY(-3px); }
+
+    /* Responsive Adaptations */
+    @media (max-width: 960px) {
+      .wrap { padding-left: 18px !important; padding-right: 18px !important; }
+      .navlinks, .navcta { display: none; }
+      .hamburger-btn { display: flex; }
+      .hero-stage { padding: 45px 0 24px; }
+      .hero-headline { font-size: 2.1rem; }
+      .service-journey-row,
+      .service-journey-row.row-reversed {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+        margin-bottom: 70px !important;
+      }
+      .service-journey-row.row-reversed .service-journey-text { order: 1 !important; }
+      .service-journey-row.row-reversed .service-journey-visual { order: 2 !important; }
+      .service-journey-visual { height: 260px !important; border-radius: 20px !important; }
+      .dynamic-island-bottom { bottom: 16px; }
+      #backToTopBtn { bottom: 78px !important; right: 18px !important; width: 44px !important; height: 44px !important; }
+      footer { border-top-left-radius: 50% 32px; border-top-right-radius: 50% 32px; padding-top: 54px; }
+      .foot-top { grid-template-columns: 1fr !important; gap: 32px !important; padding-bottom: 30px !important; }
+      .foot-bottom { flex-direction: column !important; text-align: center !important; }
+    }
+  </style>
+</head>
+<body id="top">
+
+<!-- Ambient Background Canvas Only -->
+<canvas id="ambientCosmosBg"></canvas>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="/" class="brand-logo">
+        <img src="https://i.ibb.co/XfnXT97h/Inspiro-Workspace-Logo-Icon.png" alt="InspiroWorkspace Logo">
+        <span class="brand-title">Inspiro<span>Workspace</span></span>
+      </a>
+
+      <div class="navlinks">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/services" class="active">Services</a>
+        <a href="/why" class="nav-desktop-collapse">Why choose me</a>
+
+        <div class="nav-dropdown" id="navDropdownParent">
+          <button class="nav-dropdown-trigger" id="moreDropdownBtn" type="button" aria-haspopup="true" aria-expanded="false">
+            More
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu" id="navDropdownMenu">
+            <a href="/why" class="more-collapsed-item">Why choose me</a>
+            <a href="/contact">Contact</a>
+            <a href="/faq">FAQ</a>
+            <a href="/testimonials">Testimonials</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="/contact" class="navcta">
+        <span>Start Your Project</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <button class="hamburger-btn" id="burgerToggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-top-bar">
+    <div class="brand-logo" style="font-size:1.1rem;">
+      <img src="https://i.ibb.co/XfnXT97h/Inspiro-Workspace-Logo-Icon.png" alt="InspiroWorkspace">
+      <span>Inspiro<span style="color:var(--maroon)">Workspace</span></span>
+    </div>
+    <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Navigation">&times;</button>
+  </div>
+  <a href="/" class="drawer-nav-item">Home</a>
+  <a href="/about" class="drawer-nav-item">About</a>
+  <a href="/portfolio" class="drawer-nav-item">Portfolio</a>
+  <a href="/services" class="drawer-nav-item active">Services</a>
+  <a href="/why" class="drawer-nav-item">Why choose me</a>
+  <div class="mobile-drawer-label">More Pages</div>
+  <a href="/contact" class="drawer-nav-item" style="font-size:1.15rem;padding:10px 0;">Contact</a>
+  <a href="/faq" class="drawer-nav-item" style="font-size:1.15rem;padding:10px 0;">FAQ</a>
+  <a href="/testimonials" class="drawer-nav-item" style="font-size:1.15rem;padding:10px 0;">Testimonials</a>
+  <a href="/contact" class="drawer-btn">Start Your Project</a>
+</div>
+
+<!-- HERO INTRO -->
+<section class="hero-stage">
+  <div class="wrap animate-entrance delay-1">
+    <div class="badge-orbit">✦  What I Craft  ✦</div>
+    <h1 class="hero-headline">
+      Three services, built to <span>Inspire,</span> not just to impress.
+    </h1>
+    <p class="hero-lead">
+      Whether you need bespoke, fast web architecture or modern cards that spark connections, every project is engineered directly with care from scratch.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES EXPANDED JOURNEY -->
+<section id="services">
+  <div class="wrap">
+    <div class="services-journey-container animate-entrance delay-2" id="servicesJourney">
+
+      <!-- Service 01 -->
+      <div class="service-journey-row reveal-on-scroll">
+        <div class="service-journey-text">
+          <div class="service-step-pill">01 - Web Architecture</div>
+          <h3>Custom Web Designs &amp; Development</h3>
+          <p>I understand your requirement then imagine, design, and build every website from scratch, creating it with the same care I would give to my own. Building a unique website built around your vision.</p>
+          <ul class="service-feature-checklist">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              Hand-coded with help of AI and zero bloated templates or plugins
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              Fully responsive fluid grid across desktop, tablet &amp; mobile
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              100 Days of complimentary maintenance &amp; support included
+            </li>
+          </ul>
+          <a href="/contact" class="btn-service-action">
+            <span>Start Website Project</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="service-journey-visual">
+          <img src="https://i.ibb.co/zVLB1ZzB/service-1.webp" alt="Custom Web Designs &amp; Development" loading="lazy" decoding="async">
+          <div class="service-visual-overlay">
+            <span>Bespoke Web Development</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 02 (Reversed Grid) -->
+      <div class="service-journey-row row-reversed reveal-on-scroll">
+        <div class="service-journey-text">
+          <div class="service-step-pill">02 - Visiting Card</div>
+          <span class="free-offer-badge">100% Free Offer • Limited Days</span>
+          <h3 style="margin-top: 14px;">Visiting Card</h3>
+          <p>I create custom visiting cards that are designed to make your first impression memorable. Every detail is carefully created to reflect you, your work, and the image you want people to remember.</p>
+          <ul class="service-feature-checklist">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              Unique designs created from scratch, zero use of generic templates
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              Personalized layouts, typography, and details crafted to match your identity
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              Delivered within a fast 24–36 hours turnaround
+            </li>
+          </ul>
+          <a href="/contact" class="btn-service-action">
+            <span>Claim Free Visiting Card</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="service-journey-visual">
+          <img src="https://i.ibb.co/fmy5Xjh/services-2-new.webp" alt="Visiting Card Design" loading="lazy" decoding="async">
+          <div class="service-visual-overlay">
+            <span>Visiting card Example</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 03 -->
+      <div class="service-journey-row reveal-on-scroll">
+        <div class="service-journey-text">
+          <div class="service-step-pill">03 - Digital Card</div>
+          <h3>Digital Business Card</h3>
+          <p>In a digital world of low attention spans, make connecting effortless. I create interactive digital cards with QR codes that people can scan anytime to instantly connect with you, explore your work, or reach you directly.</p>
+          <ul class="service-feature-checklist">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              One-tap direct calling, WhatsApp chat, and email buttons
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              Custom QR code generation matching your branding colors
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              Delivered within 36 to 72 hours ready to share
+            </li>
+          </ul>
+          <a href="/contact" class="btn-service-action">
+            <span>Get Your Digital Card</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="service-journey-visual">
+          <img src="https://i.ibb.co/QFfGkfSy/services3.webp" alt="Digital Business Card" loading="lazy" decoding="async">
+          <div class="service-visual-overlay">
+            <span>Interactive Mobile Card</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SMART MAROON & GOLD DYNAMIC ISLAND -->
+<div class="dynamic-island-bottom" id="dynamicIsland">
+  <button type="button" class="dynamic-island-arrow-btn" id="islandNavToggleBtn" aria-label="Open Navigation Menu">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  
+  <div class="dynamic-island-status" id="dynamicIslandGestureArea">
+    <span class="dynamic-island-pulse"></span>
+    <span>Smart Button</span>
+  </div>
+
+  <button type="button" class="dynamic-island-arrow-btn" id="islandContactToggleBtn" aria-label="Open Quick Contact">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+
+  <button type="button" class="dynamic-island-cut" id="dynamicIslandCut" aria-label="Dismiss Island">&times;</button>
+</div>
+
+<!-- DYNAMIC ISLAND POP-UP: ALL NAVIGATION (LEFT ARROW) -->
+<div class="island-nav-drawer" id="islandNavDrawer">
+  <a href="/">✦ Home</a>
+  <a href="/about">✦ About</a>
+  <a href="/portfolio">✦ Portfolio</a>
+  <a href="/services">✦ Services</a>
+  <a href="/why">✦ Why Choose Me</a>
+  <a href="/contact">✦ Contact</a>
+</div>
+
+<!-- DYNAMIC ISLAND POP-UP: QUICK CONTACT (RIGHT ARROW) -->
+<div class="island-contact-drawer" id="islandContactDrawer">
+  <a href="tel:+918924973738" class="contact-drawer-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>Phone Call</span>
+  </a>
+  <a href="https://wa.me/918924973738" target="_blank" rel="noopener" class="contact-drawer-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.56 20.16 9.11 19.76 7.85 19.02L7.55 18.84L4.43 19.66L5.26 16.61L5.06 16.29C4.24 15 3.81 13.48 3.81 11.91C3.81 7.37 7.5 3.68 12.04 3.68C14.25 3.68 16.31 4.54 17.87 6.1C19.42 7.66 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.04 20.16ZM16.57 14.37C16.32 14.24 15.1 13.64 14.88 13.56C14.65 13.48 14.49 13.44 14.32 13.69C14.16 13.94 13.69 14.49 13.54 14.66C13.4 14.82 13.25 14.85 13 14.72C12.75 14.6 11.95 14.34 11 13.49C10.26 12.83 9.76 12.02 9.61 11.77C9.47 11.52 9.6 11.38 9.72 11.26C9.83 11.15 9.97 10.97 10.1 10.82C10.22 10.67 10.26 10.57 10.34 10.4C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.76 8.63 9.56 8.13C9.36 7.65 9.15 7.71 9 7.71C8.86 7.7 8.7 7.7 8.53 7.7C8.36 7.7 8.09 7.76 7.87 9.01C7.64 9.26 7 9.86 7 11.08C7 12.3 7.89 13.47 8.01 13.64C8.14 13.81 9.76 16.31 12.24 17.38C12.83 17.64 13.29 17.79 13.65 17.9C14.25 18.09 14.79 18.06 15.22 18C15.7 17.93 16.7 17.4 16.91 16.81C17.11 16.23 17.11 15.73 17.05 15.62C16.99 15.52 16.82 15.49 16.57 15.37Z"/>
+    </svg>
+    <span>WhatsApp Chat</span>
+  </a>
+  <a href="mailto:gagan@inspiroworkspace.in" class="contact-drawer-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+    <span>Email Me</span>
+  </a>
+</div>
+
+<!-- ECLIPSE SHAPED RESPONSIVE FOOTER -->
+<footer>
+  <div class="wrap reveal-on-scroll">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" class="brand-logo">
+          <img src="https://i.ibb.co/XfnXT97h/Inspiro-Workspace-Logo-Icon.png" alt="InspiroWorkspace" loading="lazy" decoding="async">
+          <span>Inspiro<span>Workspace</span></span>
+        </a>
+        <p>Turning ideas into digital experiences that look professional, feel modern, and make an impression.</p>
+        <div class="foot-social">
+          <a href="mailto:gagan@inspiroworkspace.in" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
+          <a href="https://wa.me/918924973738" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.56 20.16 9.11 19.76 7.85 19.02L7.55 18.84L4.43 19.66L5.26 16.61L5.06 16.29C4.24 15 3.81 13.48 3.81 11.91C3.81 7.37 7.5 3.68 12.04 3.68C14.25 3.68 16.31 4.54 17.87 6.1C19.42 7.66 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.04 20.16ZM16.57 14.37C16.32 14.24 15.1 13.64 14.88 13.56C14.65 13.48 14.49 13.44 14.32 13.69C14.16 13.94 13.69 14.49 13.54 14.66C13.4 14.82 13.25 14.85 13 14.72C12.75 14.6 11.95 14.34 11 13.49C10.26 12.83 9.76 12.02 9.61 11.77C9.47 11.52 9.6 11.38 9.72 11.26C9.83 11.15 9.97 10.97 10.1 10.82C10.22 10.67 10.26 10.57 10.34 10.4C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.76 8.63 9.56 8.13C9.36 7.65 9.15 7.71 9 7.71C8.86 7.7 8.7 7.7 8.53 7.7C8.36 7.7 8.09 7.76 7.87 9.01C7.64 9.26 7 9.86 7 11.08C7 12.3 7.89 13.47 8.01 13.64C8.14 13.81 9.76 16.31 12.24 17.38C12.83 17.64 13.29 17.79 13.65 17.9C14.25 18.09 14.79 18.06 15.22 18C15.7 17.93 16.7 17.4 16.91 16.81C17.11 16.23 17.11 15.73 17.05 15.62C16.99 15.52 16.82 15.49 16.57 15.37Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Quick Navigation</h4>
+        <div style="display:flex;flex-direction:column;">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/services">Services</a>
+          <a href="/why">Why choose me</a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Direct Contact</h4>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <a href="mailto:gagan@inspiroworkspace.in">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+            gagan@inspiroworkspace.in
+          </a>
+          <a href="tel:+918924973738">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 89249 73738
+          </a>
+          <a href="https://wa.me/918924973738" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.16C10.56 20.16 9.11 19.76 7.85 19.02L7.55 18.84L4.43 19.66L5.26 16.61L5.06 16.29C4.24 15 3.81 13.48 3.81 11.91C3.81 7.37 7.5 3.68 12.04 3.68C14.25 3.68 16.31 4.54 17.87 6.1C19.42 7.66 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.04 20.16ZM16.57 14.37C16.32 14.24 15.1 13.64 14.88 13.56C14.65 13.48 14.49 13.44 14.32 13.69C14.16 13.94 13.69 14.49 13.54 14.66C13.4 14.82 13.25 14.85 13 14.72C12.75 14.6 11.95 14.34 11 13.49C10.26 12.83 9.76 12.02 9.61 11.77C9.47 11.52 9.6 11.38 9.72 11.26C9.83 11.15 9.97 10.97 10.1 10.82C10.22 10.67 10.26 10.57 10.34 10.4C10.42 10.24 10.38 10.1 10.32 9.97C10.26 9.85 9.76 8.63 9.56 8.13C9.36 7.65 9.15 7.71 9 7.71C8.86 7.7 8.7 7.7 8.53 7.7C8.36 7.7 8.09 7.76 7.87 9.01C7.64 9.26 7 9.86 7 11.08C7 12.3 7.89 13.47 8.01 13.64C8.14 13.81 9.76 16.31 12.24 17.38C12.83 17.64 13.29 17.79 13.65 17.9C14.25 18.09 14.79 18.06 15.22 18C15.7 17.93 16.7 17.4 16.91 16.81C17.11 16.23 17.11 15.73 17.05 15.62C16.99 15.52 16.82 15.49 16.57 15.37Z"/>
+            </svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>&copy; 2026 InspiroWorkspace. All rights reserved.</span>
+      <span>Created &amp; Imagined by Gagan Nishad.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTopBtn" aria-label="Back to Top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+  // Permanent Scroll Reveal
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // Desktop 'More' Dropdown
+  const navDropdownParent = document.getElementById('navDropdownParent');
+  const moreDropdownBtn = document.getElementById('moreDropdownBtn');
+  if (moreDropdownBtn && navDropdownParent) {
+    moreDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isActive = navDropdownParent.classList.toggle('active');
+      moreDropdownBtn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (!navDropdownParent.contains(e.target)) {
+        navDropdownParent.classList.remove('active');
+        moreDropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Header Auto-Hide & Back to Top Toggle
+  let lastScrollY = window.pageYOffset;
+  const siteHeader = document.getElementById('siteHeader');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  let scrollTimeoutId = null;
+
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.pageYOffset;
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      siteHeader.classList.add('dock-hidden');
+      if (navDropdownParent) navDropdownParent.classList.remove('active');
+    } else {
+      siteHeader.classList.remove('dock-hidden');
+    }
+    lastScrollY = currentScrollY;
+
+    if (currentScrollY > 300) {
+      backToTopBtn.classList.add('visible');
+      if (scrollTimeoutId) clearTimeout(scrollTimeoutId);
+      scrollTimeoutId = setTimeout(() => {
+        backToTopBtn.classList.remove('visible');
+      }, 2500);
+    } else {
+      backToTopBtn.classList.remove('visible');
+    }
+  }, { passive: true });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Mobile Drawer
+  const burgerToggle = document.getElementById('burgerToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+  const drawerLinks = document.querySelectorAll('.mobile-drawer a');
+
+  function openDrawer() { mobileDrawer.classList.add('open'); }
+  function closeDrawer() { mobileDrawer.classList.remove('open'); }
+
+  burgerToggle.addEventListener('click', openDrawer);
+  drawerCloseBtn.addEventListener('click', closeDrawer);
+  drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+  // Dynamic Island Logic with Click-Away & Scroll-Away Dismissal
+  const dynamicIsland = document.getElementById('dynamicIsland');
+  const dynamicIslandCut = document.getElementById('dynamicIslandCut');
+  const islandNavToggleBtn = document.getElementById('islandNavToggleBtn');
+  const islandContactToggleBtn = document.getElementById('islandContactToggleBtn');
+  const islandNavDrawer = document.getElementById('islandNavDrawer');
+  const islandContactDrawer = document.getElementById('islandContactDrawer');
+
+  function closeAllIslandDrawers() {
+    if (islandNavDrawer) islandNavDrawer.classList.remove('open');
+    if (islandContactDrawer) islandContactDrawer.classList.remove('open');
+  }
+
+  if (dynamicIslandCut && dynamicIsland) {
+    dynamicIslandCut.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dynamicIsland.classList.add('hidden');
+      closeAllIslandDrawers();
+    });
+  }
+
+  if (islandNavToggleBtn) {
+    islandNavToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (islandContactDrawer) islandContactDrawer.classList.remove('open');
+      if (islandNavDrawer) islandNavDrawer.classList.toggle('open');
+    });
+  }
+
+  if (islandContactToggleBtn) {
+    islandContactToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (islandNavDrawer) islandNavDrawer.classList.remove('open');
+      if (islandContactDrawer) islandContactDrawer.classList.toggle('open');
+    });
+  }
+
+  // Dismiss Smart Button on click outside, touch outside, or screen scroll
+  function handleOutsideInteraction(e) {
+    const target = e.target;
+    const isInsideIsland = dynamicIsland && dynamicIsland.contains(target);
+    const isInsideNavDrawer = islandNavDrawer && islandNavDrawer.contains(target);
+    const isInsideContactDrawer = islandContactDrawer && islandContactDrawer.contains(target);
+
+    if (!isInsideIsland && !isInsideNavDrawer && !isInsideContactDrawer) {
+      closeAllIslandDrawers();
+    }
+  }
+
+  document.addEventListener('click', handleOutsideInteraction);
+  document.addEventListener('touchstart', handleOutsideInteraction, { passive: true });
+  window.addEventListener('scroll', closeAllIslandDrawers, { passive: true });
+
+  // Background-Only Cosmic Stardust (80% mobile, 100% desktop)
+  const canvasBg = document.getElementById('ambientCosmosBg');
+  const ctxBg = canvasBg.getContext('2d');
+
+  function resizeCanvasBg() {
+    canvasBg.width = window.innerWidth;
+    canvasBg.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvasBg);
+  resizeCanvasBg();
+
+  const isMobileScreen = window.innerWidth <= 640;
+  const FIXED_DIAGONAL_ANGLE = Math.PI / 4;
+  const COS_A = Math.cos(FIXED_DIAGONAL_ANGLE);
+  const SIN_A = Math.sin(FIXED_DIAGONAL_ANGLE);
+
+  const starDust = [];
+  const TOTAL_DUST = isMobileScreen ? 208 : 540;
+  for (let i = 0; i < TOTAL_DUST; i++) {
+    const speed = Math.random() * 0.22 + 0.08;
+    starDust.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      radius: Math.random() < 0.85 ? Math.random() * 0.85 + 0.25 : Math.random() * 1.45 + 0.5,
+      vx: COS_A * speed,
+      vy: SIN_A * speed,
+      alpha: Math.random() * 0.55 + 0.15,
+      twinkle: Math.random() * Math.PI,
+      twinkleSpeed: Math.random() * 0.022 + 0.009,
+      color: Math.random() > 0.45 ? '#6D2332' : '#D4AF37'
+    });
+  }
+
+  function renderCosmosBg() {
+    ctxBg.clearRect(0, 0, canvasBg.width, canvasBg.height);
+    starDust.forEach(d => {
+      d.x += d.vx;
+      d.y += d.vy;
+      d.twinkle += d.twinkleSpeed;
+      if (d.x > canvasBg.width + 10) d.x = -10;
+      if (d.y > canvasBg.height + 10) d.y = -10;
+      const alpha = Math.abs(Math.sin(d.twinkle)) * d.alpha;
+      ctxBg.beginPath();
+      ctxBg.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+      ctxBg.fillStyle = d.color === '#6D2332' ? `rgba(109, 35, 50, ${alpha * 0.78})` : `rgba(212, 175, 55, ${alpha * 0.88})`;
+      ctxBg.fill();
+    });
+    requestAnimationFrame(renderCosmosBg);
+  }
+  renderCosmosBg();
+</script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>InspiroWorkspace - Digital Card</title>
+
+<!-- Favicon -->
+<link rel="icon" type="image/webp" href="https://i.ibb.co/xKRK4Tb2/Inspiro-Workspace-Logo.webp">
+<link rel="shortcut icon" type="image/webp" href="https://i.ibb.co/xKRK4Tb2/Inspiro-Workspace-Logo.webp">
+<link rel="apple-touch-icon" href="https://i.ibb.co/xKRK4Tb2/Inspiro-Workspace-Logo.webp">
+<link rel="preconnect" href="https://i.ibb.co" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+<style>
+:root {
+  --primary-maroon: #821D2D;
+  --primary-maroon-dark: #58111D;
+  --maroon-glow: rgba(130, 29, 45, 0.16);
+  --maroon-subtle: #F6EBEF;
+  --maroon-tag: #FBF0F2;
+  --dark-charcoal: #171E1B;
+  --text-muted: #667085;
+  --pure-white: #FFFFFF;
+  --bg-seamless: #FBF8F6;
+  --border-light: #F0E6E8;
+  --card-radius: 32px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-seamless);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--dark-charcoal);
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.viewport-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0;
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding: 36px 16px;
+    background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, var(--bg-seamless) 70%, #F1E9EB 100%);
+  }
+  .viewport-stage {
+    align-items: center;
+  }
+}
+
+.digital-card {
+  width: 100%;
+  max-width: 100%;
+  background: var(--bg-seamless);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 32px;
+  border: none;
+}
+
+@media (min-width: 1024px) {
+  .digital-card {
+    max-width: 440px;
+    background: #FFFFFF;
+    border-radius: var(--card-radius);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 25px 60px -12px rgba(130, 29, 45, 0.16), 0 4px 16px rgba(0, 0, 0, 0.03);
+  }
+}
+
+/* =========================================================
+   CUSTOM 4:3 RATIO BANNER: FULL HD CROPPED VIDEO
+========================================================= */
+.card-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #F4EAEA;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-video-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  display: block;
+}
+
+.banner-ambient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0) 60%, rgba(130, 29, 45, 0.14) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* =========================================================
+   CIRCLE AVATAR LOGO
+========================================================= */
+.avatar-anchor {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: -65px;
+  z-index: 10;
+}
+
+.avatar-halo {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--bg-seamless);
+  position: relative;
+  box-shadow: 0 12px 28px rgba(130, 29, 45, 0.18);
+}
+
+@media (min-width: 1024px) {
+  .avatar-halo {
+    background: #FFFFFF;
+  }
+}
+
+.avatar-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2.5px solid var(--primary-maroon);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.avatar-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Identity Titles */
+.identity-block {
+  text-align: center;
+  padding: 14px 24px 0;
+}
+
+.company-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.brand-red {
+  color: var(--primary-maroon);
+}
+
+.brand-dark {
+  color: #1F2723;
+}
+
+.tagline-banner {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  color: var(--primary-maroon);
+  margin-top: 5px;
+}
+
+/* 4 Action Shortcuts Bar */
+.action-pod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 22px 20px 12px;
+}
+
+.action-pod {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--dark-charcoal);
+  transition: transform 0.2s ease;
+}
+
+.action-pod:hover {
+  transform: translateY(-3px);
+  color: var(--primary-maroon);
+}
+
+.action-pod-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 14px rgba(130, 29, 45, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--primary-maroon);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.action-pod:hover .action-pod-btn {
+  background: var(--primary-maroon);
+  color: #FFFFFF;
+  border-color: var(--primary-maroon);
+  box-shadow: 0 8px 22px var(--maroon-glow);
+}
+
+.action-pod-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   STANDARD RECTANGULAR CONTACT TILES
+========================================================= */
+.standard-contact-deck {
+  padding: 6px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-row-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.contact-row-card:hover {
+  border-color: #E6D6D9;
+  transform: translateX(3px);
+  box-shadow: 0 4px 14px rgba(130, 29, 45, 0.06);
+}
+
+.card-left-content {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.contact-icon-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--maroon-subtle);
+  color: var(--primary-maroon);
+  border: 1px solid rgba(130, 29, 45, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.contact-info-block {
+  overflow: hidden;
+  flex: 1;
+}
+
+.contact-type-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.contact-main-value {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dark-charcoal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-action-tag {
+  background: var(--maroon-tag);
+  color: var(--primary-maroon);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+}
+
+.contact-row-card:hover .contact-action-tag {
+  background: var(--primary-maroon);
+  color: #FFFFFF;
+}
+
+/* Services Showcase Section */
+.services-showcase-box {
+  margin: 16px 20px 0;
+  padding: 20px 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(130, 29, 45, 0.04);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.services-showcase-box:hover {
+  border-color: #E6D6D9;
+}
+
+.showcase-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.showcase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--maroon-tag);
+  color: var(--primary-maroon);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.showcase-ticker-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.showcase-text-viewport {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.showcase-headline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--dark-charcoal);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.showcase-headline a.service-action-link {
+  color: var(--primary-maroon);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Action CTA Stack */
+.cta-stack {
+  padding: 18px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px 24px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+/* Quick Enquiry */
+.btn-primary-maroon {
+  background: linear-gradient(180deg, #6B121F 0%, #4D0A13 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(107, 18, 31, 0.32), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary-maroon:hover {
+  background: linear-gradient(180deg, #590F1A 0%, #3D070E 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(107, 18, 31, 0.42);
+}
+
+/* Download Card */
+.btn-outline-blush {
+  background: #FFFFFF;
+  color: #6B121F;
+  border: 1px solid #F0D5DA;
+  box-shadow: 0 6px 18px rgba(107, 18, 31, 0.06);
+}
+
+.btn-outline-blush:hover {
+  background: #FDF7F8;
+  border-color: #E2B5BD;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(107, 18, 31, 0.12);
+}
+
+/* Footer Section */
+.card-footer {
+  margin-top: 26px;
+  padding: 0 20px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.footer-single-line {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--dark-charcoal);
+  letter-spacing: 0.01em;
+}
+
+.translucent-credit {
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: 5px;
+  opacity: 0.20;
+}
+
+.translucent-credit a {
+  text-decoration: none;
+}
+
+.brand-footer-inspiro {
+  color: var(--primary-maroon);
+}
+
+.brand-footer-workspace {
+  color: #1F2723;
+}
+</style>
+</head>
+<body>
+
+<div class="viewport-stage">
+  <div class="digital-card" id="digitalCard">
+
+    <!-- 4:3 Ratio High-Definition Video Hero Banner -->
+    <div class="card-banner">
+      <video 
+        id="heroBannerVideo"
+        class="banner-video-element" 
+        autoplay 
+        muted 
+        playsinline 
+        webkit-playsinline 
+        preload="metadata">
+        <!-- Direct High-Bitrate HD streams (1080p/720p lossless parameters) -->
+        <source src="https://res.cloudinary.com/pghdzl5m/video/upload/q_auto:good,dn_none,f_mp4,vc_h264/InspiroWorkspace_Logo_Animation.mp4" type="video/mp4">
+        <source src="https://res.cloudinary.com/pghdzl5m/video/upload/InspiroWorkspace_Logo_Animation.mp4" type="video/mp4">
+        <source src="InspiroWorkspace_Logo_Animation.mp4" type="video/mp4">
+      </video>
+      <div class="banner-ambient-overlay"></div>
+    </div>
+
+    <!-- Center Avatar Emblem with WebP Logo -->
+    <div class="avatar-anchor">
+      <div class="avatar-halo">
+        <div class="avatar-disc">
+          <img src="https://i.ibb.co/XfnXT97h/Inspiro-Workspace-Logo-Icon.png" alt="InspiroWorkspace Logo">
+        </div>
+      </div>
+    </div>
+
+    <!-- Company Branding Header & Tagline -->
+    <div class="identity-block">
+      <h1 class="company-title">
+        <span class="brand-red">Inspiro</span><span class="brand-dark">Workspace</span>
+      </h1>
+      <div class="tagline-banner">From Imagination to Digital Experiences</div>
+    </div>
+
+    <!-- 4 Action Shortcuts Bar -->
+    <div class="action-pod-grid">
+      <a href="tel:8924973738" class="action-pod" title="Call">
+        <div class="action-pod-btn"><i class="fa-solid fa-phone"></i></div>
+        <span class="action-pod-label">Call</span>
+      </a>
+      <a href="https://wa.me/918924973738?text=Hello%20InspiroWorkspace,%20I%20am%20interested%20in%20your%20services." target="_blank" class="action-pod" title="WhatsApp">
+        <div class="action-pod-btn"><i class="fa-brands fa-whatsapp"></i></div>
+        <span class="action-pod-label">WhatsApp</span>
+      </a>
+      <a href="mailto:gagan@inspiroworkspace.in" class="action-pod" title="Email">
+        <div class="action-pod-btn"><i class="fa-solid fa-envelope"></i></div>
+        <span class="action-pod-label">Email</span>
+      </a>
+      <a href="https://www.inspiroworkspace.in" target="_blank" class="action-pod" title="Website">
+        <div class="action-pod-btn"><i class="fa-solid fa-globe"></i></div>
+        <span class="action-pod-label">Website</span>
+      </a>
+    </div>
+
+    <!-- Standard Direct-Action Contact Rows -->
+    <div class="standard-contact-deck">
+
+      <!-- 1. Phone Card -->
+      <a href="tel:8924973738" class="contact-row-card">
+        <div class="card-left-content">
+          <div class="contact-icon-badge"><i class="fa-solid fa-phone"></i></div>
+          <div class="contact-info-block">
+            <div class="contact-type-label">Phone</div>
+            <div class="contact-main-value">+91 8924973738</div>
+          </div>
+        </div>
+        <span class="contact-action-tag">Call <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <!-- 2. WhatsApp Card -->
+      <a href="https://wa.me/918924973738?text=Hello%20InspiroWorkspace,%20I%20want%20to%20discuss%20a%20project!" target="_blank" class="contact-row-card">
+        <div class="card-left-content">
+          <div class="contact-icon-badge"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="contact-info-block">
+            <div class="contact-type-label">Whatsapp</div>
+            <div class="contact-main-value">8924973738</div>
+          </div>
+        </div>
+        <span class="contact-action-tag">Chat <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <!-- 3. Email Card -->
+      <a href="mailto:gagan@inspiroworkspace.in" class="contact-row-card">
+        <div class="card-left-content">
+          <div class="contact-icon-badge"><i class="fa-solid fa-envelope"></i></div>
+          <div class="contact-info-block">
+            <div class="contact-type-label">Email</div>
+            <div class="contact-main-value">gagan@inspiroworkspace.in</div>
+          </div>
+        </div>
+        <span class="contact-action-tag">Send <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <!-- 4. Website Card -->
+      <a href="https://www.inspiroworkspace.in" target="_blank" class="contact-row-card">
+        <div class="card-left-content">
+          <div class="contact-icon-badge"><i class="fa-solid fa-globe"></i></div>
+          <div class="contact-info-block">
+            <div class="contact-type-label">Website</div>
+            <div class="contact-main-value">inspiroworkspace.in</div>
+          </div>
+        </div>
+        <span class="contact-action-tag">Visit <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+    </div>
+
+    <!-- Services Showcase Section (2.0s Interval) -->
+    <div class="services-showcase-box">
+      <div class="showcase-header">
+        <div class="showcase-badge">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Services</span>
+        </div>
+        <div class="showcase-ticker-pill" id="serviceProgress">1 of 3</div>
+      </div>
+      <div class="showcase-text-viewport">
+        <div class="showcase-headline" id="showcaseHeadline">
+          If you want to create a <strong>Custom Website</strong>? <a href="https://wa.me/918924973738?text=Hello%20Gagan%20Nishad,%20I%20want%20to%20create%20a%20Custom%20Website" class="service-action-link" target="_blank">Contact Me</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Stack -->
+    <div class="cta-stack">
+      <!-- 1. Quick Enquiry Button -->
+      <a href="https://wa.me/918924973738?text=Hi%20Gagan%20Nishad,%20I%20would%20like%20to%20inquire%20about%20your%20services!" target="_blank" class="btn-card btn-primary-maroon">
+        <span>Quick Enquiry</span>
+      </a>
+
+      <!-- 2. Direct Card Image Download Button -->
+      <button type="button" class="btn-card btn-outline-blush" id="downloadCardBtn">
+        <span>Download Card</span>
+      </button>
+    </div>
+
+    <!-- Footer Attribution -->
+    <div class="card-footer">
+      <div class="footer-single-line">
+        © 2026 InspiroWorkspace. All rights reserved.
+      </div>
+      <div class="translucent-credit">
+        Created by <a href="https://www.inspiroworkspace.in" target="_blank"><span class="brand-footer-inspiro">Inspiro</span><span class="brand-footer-workspace">Workspace</span></a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Direct Original Card File Download Setup
+const ORIGINAL_CARD_URL = "https://i.ibb.co/zhydLsr0/Inspiro-Workspace-Card.png"; 
+const DOWNLOAD_FILE_NAME = "Inspiro_Workspace_Card.png";
+
+// Play Full HD Video Once on Load / Refresh, Then Stop on Last Frame Without Looping
+document.addEventListener('DOMContentLoaded', () => {
+  const vid = document.getElementById('heroBannerVideo');
+  if (vid) {
+    vid.loop = false;
+    vid.muted = true;
+    
+    const playPromise = vid.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        vid.muted = true;
+        vid.play();
+      });
+    }
+
+    vid.addEventListener('ended', () => {
+      vid.pause();
+    });
+  }
+});
+
+// 3 Custom Services with 2.0s Fast Scrolling
+const serviceItems = [
+  "If you want to create a <strong>Custom Website</strong>? <a href='https://wa.me/918924973738?text=Hello%20Gagan%20Nishad,%20I%20want%20to%20create%20a%20Custom%20Website' class='service-action-link' target='_blank'>Contact Me</a>",
+  "If you want to create a <strong>Visiting Card</strong>? <a href='https://wa.me/918924973738?text=Hello%20Gagan%20Nishad,%20I%20want%20to%20create%20a%20Visiting%20Card' class='service-action-link' target='_blank'>Contact Me</a>",
+  "If you want to create a <strong>Digital Card</strong>? <a href='https://wa.me/918924973738?text=Hello%20Gagan%20Nishad,%20I%20want%20to%20create%20a%20Digital%20Card' class='service-action-link' target='_blank'>Contact Me</a>"
+];
+
+let serviceCursor = 0;
+const headlineEl = document.getElementById('showcaseHeadline');
+const progressEl = document.getElementById('serviceProgress');
+
+setInterval(() => {
+  headlineEl.style.opacity = '0';
+  headlineEl.style.transform = 'translateY(-6px)';
+
+  setTimeout(() => {
+    serviceCursor = (serviceCursor + 1) % serviceItems.length;
+    headlineEl.innerHTML = serviceItems[serviceCursor];
+    progressEl.textContent = `${serviceCursor + 1} of ${serviceItems.length}`;
+    headlineEl.style.transform = 'translateY(6px)';
+    
+    setTimeout(() => {
+      headlineEl.style.opacity = '1';
+      headlineEl.style.transform = 'translateY(0)';
+    }, 30);
+  }, 220);
+}, 2000);
+
+// Direct Original Card File Download Mechanism
+document.getElementById('downloadCardBtn').addEventListener('click', async function() {
+  const btn = this;
+  const originalHtml = btn.innerHTML;
+
+  btn.innerHTML = '<span>Downloading...</span>';
+  btn.disabled = true;
+
+  try {
+    const response = await fetch(ORIGINAL_CARD_URL, { mode: 'cors' });
+    if (!response.ok) throw new Error('Fetch failed');
+    const blob = await response.blob();
+    const blobUrl = window.URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = DOWNLOAD_FILE_NAME;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(blobUrl);
+  } catch (err) {
+    const fallbackLink = document.createElement('a');
+    fallbackLink.href = ORIGINAL_CARD_URL;
+    fallbackLink.target = '_blank';
+    fallbackLink.download = DOWNLOAD_FILE_NAME;
+    document.body.appendChild(fallbackLink);
+    fallbackLink.click();
+    document.body.removeChild(fallbackLink);
+  } finally {
+    btn.innerHTML = originalHtml;
+    btn.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
